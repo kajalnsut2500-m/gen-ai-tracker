@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dave Ebbelaar — AI Engineer Roadmap 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f8;
+    --muted: #7a7a90;
+    --faint: #3a3a50;
+    --green: #00e5a0;
+    --green-dim: rgba(0,229,160,0.12);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167,139,250,0.12);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251,191,36,0.12);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,0.12);
+    --coral: #fb7185;
+    --coral-dim: rgba(251,113,133,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* BG grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; position: relative; z-index: 1; }
+
+  /* Header */
+  .hero { margin-bottom: 48px; }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--green); }
+  .hero h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* Progress */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .prog-circle {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+  .prog-circle svg { transform: rotate(-90deg); }
+  .prog-circle .track { fill: none; stroke: var(--faint); stroke-width: 4; }
+  .prog-circle .fill { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 163; stroke-dashoffset: 163; transition: stroke-dashoffset 0.5s ease; }
+  .prog-num {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .prog-info { flex: 1; }
+  .prog-info .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .prog-bar-bg { background: var(--faint); border-radius: 20px; height: 4px; overflow: hidden; }
+  .prog-bar-fill { height: 4px; border-radius: 20px; background: linear-gradient(90deg, var(--green), #00c9ff); transition: width 0.5s ease; }
+  .prog-status { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .prog-status span { color: var(--text); font-weight: 500; }
+
+  /* Phase */
+  .phase { margin-bottom: 20px; }
+  .phase-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .phase-header:hover { background: var(--surface2); }
+  .phase-header.collapsed { border-radius: 12px; }
+  .phase-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .phase-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+    letter-spacing: 0.02em;
+  }
+  .phase-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .phase-mini { font-size: 11px; color: var(--muted); }
+  .chevron { font-size: 14px; color: var(--muted); transition: transform 0.25s; }
+  .phase-header.collapsed .chevron { transform: rotate(-90deg); }
+
+  .phase-body { border: 1px solid var(--border); border-top: none; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .phase-body.hidden { display: none; }
+
+  /* Step */
+  .step {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step:hover { background: var(--surface2); }
+  .step.done { opacity: 0.5; }
+
+  .cb {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--faint);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.15s;
+    font-size: 12px;
+    color: #000;
+    background: transparent;
+  }
+  .step.done .cb { background: var(--green); border-color: var(--green); }
+
+  .step-content { flex: 1; min-width: 0; }
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+    transition: color 0.15s;
+  }
+  .step.done .step-title { text-decoration: line-through; color: var(--muted); }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+  .step-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(0,229,160,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    transition: background 0.15s;
+  }
+  .step-link:hover { background: var(--green-dim); }
+
+  /* Tips */
+  .tips {
+    margin-top: 32px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tips-header {
+    padding: 12px 18px;
+    background: var(--surface);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tips-header::before { content: '//'; color: var(--green); }
+  .tip-item {
+    display: flex; gap: 12px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tip-item .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--faint);
+    letter-spacing: 0.06em;
+  }
+  .footer a { color: var(--green); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-tag">free youtube curriculum</div>
+    <h1>Dave Ebbelaar<br><span>AI Engineer Roadmap</span> 2026</h1>
+    <p>Track your progress through the complete applied AI engineering stack — backends, data connections, and observation layers on top of pre-trained models.</p>
+  </div>
+
+  <div class="progress-section">
+    <div class="prog-circle">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <circle class="track" cx="32" cy="32" r="26"/>
+        <circle class="fill" id="prog-circle-fill" cx="32" cy="32" r="26"/>
+      </svg>
+      <div class="prog-num" id="prog-pct">0%</div>
+    </div>
+    <div class="prog-info">
+      <div class="label">Overall progress</div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
+      <div class="prog-status"><span id="prog-done">0</span> of <span id="prog-total">12</span> steps completed</div>
+    </div>
+  </div>
+
+  <div id="phases-container"></div>
+
+  <div class="tips">
+    <div class="tips-header">execution guide</div>
+    <div class="tip-item"><span class="num">01</span><span>Keep code naked &amp; clean — avoid importing unnecessary libraries. Understand the underlying HTTP calls and data flows before relying on complex orchestrators.</span></div>
+    <div class="tip-item"><span class="num">02</span><span>Document architectural decisions on GitHub — never write just "updated file." Include simple ASCII block diagrams outlining how data moves through your script.</span></div>
+    <div class="tip-item"><span class="num">03</span><span>Measure everything — real engineering is defined by metrics. Always include logging for input/output tokens, total execution latencies, and exact prompt versions.</span></div>
+  </div>
+
+  <div class="footer">
+    <p>based on dave ebbelaar's open-source curriculum · <a href="https://www.youtube.com/@daveebbelaar" target="_blank">youtube.com/@daveebbelaar</a></p>
+  </div>
+</div>
+
+<script>
+const phases = [
+  {
+    id: 'p1', title: 'Phase 1 — Foundations', pill: 'setup', color: '#a78bfa', pillBg: 'rgba(167,139,250,0.15)', pillColor: '#a78bfa',
+    steps: [
+      { id:'p1s1', title:'Roadmap overview & architecture strategy', desc:'Understand the architectural divide between training models and applied engineering. Map out the full modern AI production stack.', link:'https://www.youtube.com/@daveebbelaar', linkText:'How I\'d learn AI engineering in 2026' },
+      { id:'p1s2', title:'Modern Python environment setup', desc:'Ditch sluggish environment setups. Manage isolated dependencies, lockfiles, and run scripts at lightning speed using the Rust-based uv ecosystem.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Fast Python package management with uv' },
+      { id:'p1s3', title:'Core SDK foundation', desc:'Learn proper client initialization, environment variable security via .env, async requests, token parsing, and streaming chunks.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Mastering the OpenAI Python SDK' }
+    ]
+  },
+  {
+    id: 'p2', title: 'Phase 2 — AI System Design', pill: 'agents', color: '#00e5a0', pillBg: 'rgba(0,229,160,0.12)', pillColor: '#00e5a0',
+    steps: [
+      { id:'p2s1', title:'Determinism in AI system design', desc:'Master the core principle: use as little AI as possible. Learn to cleanly interleave deterministic Python control loops with probabilistic model calls.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Building effective AI systems (less AI, more logic)' },
+      { id:'p2s2', title:'Type-safe agent orchestration', desc:'Transition away from bloated legacy frameworks. Master PydanticAI to enforce type safety, pass runtime dependencies safely, and build maintainable multi-agent workflows.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Next-gen AI agents with PydanticAI' },
+      { id:'p2s3', title:'Re-implementing core frameworks from scratch', desc:'Demystify orchestration frameworks. Write a custom multi-agent routing loop from scratch using raw Python classes to fully master state management.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Build your own AI agent framework from scratch' }
+    ]
+  },
+  {
+    id: 'p3', title: 'Phase 3 — Production APIs', pill: 'backend', color: '#60a5fa', pillBg: 'rgba(96,165,250,0.12)', pillColor: '#60a5fa',
+    steps: [
+      { id:'p3s1', title:'Asynchronous serving infrastructure', desc:'Expose your local models as high-throughput services. Implement request/response parsing with Pydantic and establish non-blocking streaming routes.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Production APIs with FastAPI & Pydantic' },
+      { id:'p3s2', title:'Model Context Protocol (MCP)', desc:"Implement Anthropic's Model Context Protocol. Standardize how an LLM securely interacts with file systems, development setups, and databases.", link:'https://www.youtube.com/@daveebbelaar', linkText:'Connecting tools with Model Context Protocol' }
+    ]
+  },
+  {
+    id: 'p4', title: 'Phase 4 — RAG & Vector Data', pill: 'retrieval', color: '#fbbf24', pillBg: 'rgba(251,191,36,0.12)', pillColor: '#fbbf24',
+    steps: [
+      { id:'p4s1', title:'Relational and vector convergence', desc:'Store structured business data alongside text embeddings inside standard PostgreSQL using the pgvector extension. No isolated vector clouds needed.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Vector databases inside PostgreSQL with pgvector' },
+      { id:'p4s2', title:'Enterprise ingestion & search pipelines', desc:'Build programmatic data ingestion. Learn safe document chunking strategies, choosing embedding models, and implementing contextual retrieval to eliminate hallucinations.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Production-ready RAG ingestion pipelines' },
+      { id:'p4s3', title:'Advanced retrieval optimization', desc:'Combine traditional keyword search (BM25) with semantic vector match arrays. Pass results through a cross-encoder re-ranking step to dramatically increase retrieval precision.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Hybrid search and re-ranking demystified' }
+    ]
+  },
+  {
+    id: 'p5', title: 'Phase 5 — Observability & Evals', pill: 'production', color: '#fb7185', pillBg: 'rgba(251,113,133,0.12)', pillColor: '#fb7185',
+    steps: [
+      { id:'p5s1', title:'System tracing & observability', desc:'Instrument production code to achieve 100% telemetry visibility. Capture exact prompt templates, input/output structures, processing latency, and detailed API token costs.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Open-source LLM monitoring with Langfuse' },
+      { id:'p5s2', title:'Automated output grading (LLM-as-judge)', desc:'Stop manual validation. Build automated evaluation pipelines that leverage cheaper models to programmatically score your production application\'s output quality.', link:'https://www.youtube.com/@daveebbelaar', linkText:'Building CI/CD evals: LLM-as-a-judge' }
+    ]
+  }
+];
+
+const saved = JSON.parse(localStorage.getItem('dave_roadmap_2026') || '{}');
+const container = document.getElementById('phases-container');
+let totalSteps = 0;
+
+phases.forEach(phase => {
+  totalSteps += phase.steps.length;
+  const phaseEl = document.createElement('div');
+  phaseEl.className = 'phase';
+
+  const hdr = document.createElement('div');
+  hdr.className = 'phase-header';
+  const doneCount = phase.steps.filter(s => saved[s.id]).length;
+  hdr.innerHTML = `
+    <div class="phase-dot" style="background:${phase.color}"></div>
+    <div class="phase-name">${phase.title}</div>
+    <span class="phase-pill" style="background:${phase.pillBg};color:${phase.pillColor}">${phase.pill}</span>
+    <span class="phase-mini">${doneCount}/${phase.steps.length}</span>
+    <span class="chevron">&#9660;</span>`;
+
+  const body = document.createElement('div');
+  body.className = 'phase-body';
+
+  hdr.addEventListener('click', () => {
+    hdr.classList.toggle('collapsed');
+    body.classList.toggle('hidden');
+  });
+
+  phase.steps.forEach(step => {
+    const isDone = saved[step.id] || false;
+    const stepEl = document.createElement('div');
+    stepEl.className = 'step' + (isDone ? ' done' : '');
+    stepEl.innerHTML = `
+      <div class="cb">${isDone ? '✓' : ''}</div>
+      <div class="step-content">
+        <div class="step-title">${step.title}</div>
+        <div class="step-desc">${step.desc}</div>
+        <a class="step-link" href="${step.link}" target="_blank">▶ ${step.linkText}</a>
+      </div>`;
+
+    stepEl.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
+      const done = stepEl.classList.toggle('done');
+      const cb = stepEl.querySelector('.cb');
+      cb.textContent = done ? '✓' : '';
+      stepEl.querySelector('.step-title').style.textDecoration = done ? 'line-through' : '';
+      saved[step.id] = done;
+      localStorage.setItem('dave_roadmap_2026', JSON.stringify(saved));
+      updateProgress();
+      const dCount = phase.steps.filter(s => saved[s.id]).length;
+      hdr.querySelector('.phase-mini').textContent = `${dCount}/${phase.steps.length}`;
+    });
+
+    body.appendChild(stepEl);
+  });
+
+  phaseEl.appendChild(hdr);
+  phaseEl.appendChild(body);
+  container.appendChild(phaseEl);
+});
+
+document.getElementById('prog-total').textContent = totalSteps;
+
+function updateProgress() {
+  const done = Object.values(saved).filter(Boolean).length;
+  const pct = Math.round((done / totalSteps) * 100);
+  document.getElementById('prog-done').textContent = done;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+  const circumference = 163;
+  const offset = circumference - (pct / 100) * circumference;
+  document.getElementById('prog-circle-fill').style.strokeDashoffset = offset;
+}
+
+updateProgress();
+</script>
+</body>
+</html>
